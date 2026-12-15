@@ -14,7 +14,8 @@ There could be even less here if you remove matugen and which-key, even less so 
 | Plugin | Purpose |
 |--------|---------|
 | `telescope.nvim` | Fuzzy finder |
-| `base16.nvim` | Temp colour palette whilst I make my own theme |
+| `kanagawa.nvim` | Kanagawa (Wave) colour theme |
+| `nvim-treesitter` | Syntax highlighting |
 | `which-key.nvim` | Keybind hints |
 | `blink.cmp` | Completion engine |
 | `mason.nvim` | LSP/tool installer |
@@ -39,3 +40,11 @@ nvim
 ```
 
 lazy.nvim will bootstrap itself on first launch, then pull in everything else. You will need to restart Neovim once so Mason can finish installing the LSPs.
+
+### GDScript / Godot
+
+GDScript isn't installable through Mason -- its language server ships inside the Godot editor itself. To get LSP support:
+
+1. Open your project in Godot, then go to `Editor > Editor Settings > Network > Language Server` and make sure it's enabled (default port `6005`).
+2. Keep the Godot editor running while you edit in Neovim -- `lspconfig`'s `gdscript` server connects to it over TCP.
+3. For `gdformat` on save, install `gdtoolkit`: `pip install gdtoolkit`.
